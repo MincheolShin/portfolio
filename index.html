@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="백엔드 개발자 신민철의 포트폴리오. 계측 데이터 수집, SQL 집계, 에너지 모니터링 대시보드 개발 사례를 소개합니다.">
+  <meta name="theme-color" content="#161e2b">
+  <title>신민철 | 백엔드 개발 포트폴리오</title>
+  <!-- Design review informed by Unslop by Damir Sokolovsky, https://heydamir.design/unslop (CC BY 4.0). -->
+  <link rel="stylesheet" href="./styles.css?v=6">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <p class="identity"><strong>신민철</strong><span>백엔드 개발자</span></p>
+      <nav class="profile-links" aria-label="프로필 링크">
+        <a href="https://github.com/MincheolShin">GitHub</a>
+        <a href="mailto:alscjf1159@naver.com">이메일</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="intro" aria-labelledby="headline">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <h1 id="headline">계측 데이터를 <span>운영 화면으로</span></h1>
+          <p class="intro">에너지 관리 시스템에서 계측 데이터 수집부터 집계, 조회 API까지 맡았습니다.</p>
+        </div>
+        <figure class="pipeline">
+          <figcaption>에너지 관리 시스템의 데이터 흐름</figcaption>
+          <ol class="flow-grid" role="list">
+            <li class="flow-step"><span>입력</span><strong>계측기·센서</strong></li>
+            <li class="flow-step"><span>수집</span><strong>스케줄러</strong></li>
+            <li class="flow-step"><span>집계</span><strong>분·시간·일·월 단위</strong></li>
+            <li class="flow-step"><span>제공</span><strong>REST API</strong></li>
+          </ol>
+          <p class="flow-output">사용량 대시보드와 운영 보고서</p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="shell cases" id="cases" aria-labelledby="cases-heading">
+      <h2 id="cases-heading">에코시안 개발 사례</h2>
+      <div class="case-grid">
+        <article class="case" aria-labelledby="telemetry">
+          <div>
+            <h3 id="telemetry">계측 데이터 집계와 조회 API</h3>
+            <p><strong>문제</strong><br>계측기·센서와 외부 시스템에서 들어오는 원본 데이터로 분·시간·일·월별 사용량을 확인해야 했습니다.</p>
+            <p><strong>해결</strong><br>스케줄러에서 분 집계부터 시간·일·월 순서로 처리했습니다. MyBatis로 DB를 연동하고 기간별 사용량을 조회하는 SQL을 작성했습니다.</p>
+            <p><strong>결과</strong><br>운영 화면이 REST API로 기간별 집계값을 받아 표시할 수 있게 했습니다.</p>
+          </div>
+          <p class="tools">Java, Spring, MyBatis, SQL, Swagger</p>
+        </article>
+        <article class="case" aria-labelledby="dashboard">
+          <div>
+            <h3 id="dashboard">에너지 모니터링과 보고서 자동화</h3>
+            <p><strong>문제</strong><br>사용량을 주기적으로 확인할 화면과 집계값을 내려받을 방법이 필요했습니다.</p>
+            <p><strong>해결</strong><br>REST API의 응답을 Highcharts와 Chart.js로 표시하고 화면을 주기적으로 갱신했습니다. RealGrid2 목록과 Excel 가져오기·내보내기도 구현했습니다.</p>
+            <p><strong>결과</strong><br>운영 화면에서 사용량을 확인하고, 집계값으로 자동 생성한 보고서를 내려받을 수 있게 했습니다.</p>
+          </div>
+          <p class="tools">JavaScript, JSP, jQuery, Highcharts, Chart.js, RealGrid2</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="shell history" id="experience" aria-labelledby="experience-heading">
+      <h2 id="experience-heading">실무에서 사용한 기술</h2>
+      <div class="history-row">
+        <div>
+          <h3>데이터베이스 설계와 쿼리 튜닝</h3>
+          <p class="date">Microsoft SQL Server (MSSQL)</p>
+        </div>
+        <p>SQL Server에서 테이블과 인덱스를 설계하고 저장 프로시저를 작성했습니다. 데이터 조회 쿼리도 직접 튜닝했습니다.</p>
+      </div>
+      <div class="history-row">
+        <div>
+          <h3>백엔드 개발</h3>
+          <p class="date">Java, Spring Framework, Spring Boot, MyBatis</p>
+        </div>
+        <p>Spring으로 REST API를 구현하고 MyBatis로 DB를 연동했습니다. SQL Server 외에 PostgreSQL, MySQL, MariaDB, Oracle을 사용했습니다.</p>
+      </div>
+      <div class="history-row">
+        <div>
+          <h3>웹 화면 개발</h3>
+          <p class="date">HTML, CSS, JavaScript, JSP, Vue.js, React</p>
+        </div>
+        <p>HTML, CSS, JavaScript를 바탕으로 프로젝트에 따라 JSP, Vue.js, React로 웹 화면을 개발했습니다. 에너지 관리 시스템에서는 Highcharts와 Chart.js로 기간별 사용량을 시각화했습니다.</p>
+      </div>
+    </section>
+
+    <section class="shell history" id="history" aria-labelledby="history-heading">
+      <h2 id="history-heading">경력</h2>
+      <div class="history-row">
+        <div>
+          <h3>홍익대학교 세종캠퍼스 산학협력단</h3>
+          <p class="date"><time datetime="2026-06">2026.06</time>–현재</p>
+        </div>
+        <p>산학협력 연구과제 참여연구원</p>
+      </div>
+      <div class="history-row">
+        <div>
+          <h3>에코시안 기술사업실 선임연구원</h3>
+          <p class="date"><time datetime="2023-01">2023.01</time>–<time datetime="2026-04">2026.04</time></p>
+        </div>
+        <p>에너지·온실가스 관리 시스템 백엔드 개발, Jenkins 배포 및 운영 유지보수</p>
+      </div>
+      <div class="history-row">
+        <div>
+          <h3>파트프라임 백엔드 개발</h3>
+          <p class="date"><time datetime="2021-07">2021.07</time>–<time datetime="2022-08">2022.08</time></p>
+        </div>
+        <p>Spring Boot 기반 웹 서비스의 REST API와 비즈니스 로직을 구현하고, DB 연동과 SQL 처리, 운영 유지보수를 맡았습니다.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
