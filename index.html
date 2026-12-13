@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#161e2b">
   <title>신민철 | 백엔드 개발 포트폴리오</title>
   <!-- Design review informed by Unslop by Damir Sokolovsky, https://heydamir.design/unslop (CC BY 4.0). -->
-  <link rel="stylesheet" href="./styles.css?v=6">
+  <link rel="stylesheet" href="./styles.css?v=7">
 </head>
 <body>
   <header class="site-header">
@@ -15,7 +15,11 @@
       <p class="identity"><strong>신민철</strong><span>백엔드 개발자</span></p>
       <nav class="profile-links" aria-label="프로필 링크">
         <a href="https://github.com/MincheolShin">GitHub</a>
-        <a href="mailto:alscjf1159@naver.com">이메일</a>
+        <span class="contact">
+          <span id="email">alscjf1159@naver.com</span>
+          <button type="button" id="copy-email" aria-label="이메일 주소 복사" hidden>복사</button>
+          <span role="status"></span>
+        </span>
       </nav>
     </div>
   </header>
@@ -132,5 +136,27 @@
       </div>
     </section>
   </main>
+  <script>
+    const email = document.getElementById('email');
+    const copy = document.getElementById('copy-email');
+    const feedback = copy.nextElementSibling;
+    let reset;
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      clearTimeout(reset);
+      try {
+        await navigator.clipboard.writeText(email.textContent);
+        feedback.textContent = '복사됨';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(email);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        feedback.textContent = '주소를 선택했어요. 직접 복사해 주세요.';
+      }
+      reset = setTimeout(() => { feedback.textContent = ''; }, 2800);
+    });
+  </script>
 </body>
 </html>
