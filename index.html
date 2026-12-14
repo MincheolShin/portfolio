@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#161e2b">
   <title>신민철 | 백엔드 개발 포트폴리오</title>
   <!-- Design review informed by Unslop by Damir Sokolovsky, https://heydamir.design/unslop (CC BY 4.0). -->
-  <link rel="stylesheet" href="./styles.css?v=8">
+  <link rel="stylesheet" href="./styles.css?v=9">
 </head>
 <body>
   <header class="site-header">
@@ -29,12 +29,13 @@
       <div class="shell hero-inner">
         <div class="hero-copy">
           <h1 id="headline">계측 데이터를 <span>운영 화면으로</span></h1>
-          <p class="intro">Java와 Spring으로 에너지 관리 시스템의 집계 스케줄러와 사용량 조회 API를 개발했습니다. MSSQL 인덱스를 추가하고 쿼리 구조를 바꿔 <strong>3~5분 걸리던 계측 데이터 조회를 1분 이내로 단축했습니다.</strong></p>
+          <p class="intro">Java와 Spring으로 에너지 관리 시스템의 데이터 집계와 사용량 조회 API를 개발했습니다.</p>
+          <p class="hero-result">대량 계측 데이터 조회 시간 <strong>3~5분 → 1분 이내</strong></p>
         </div>
         <figure class="pipeline">
           <figcaption>에너지 관리 시스템의 데이터 흐름</figcaption>
           <ol class="flow-grid" role="list">
-            <li class="flow-step"><span>입력</span><strong>현장당 수백 대</strong></li>
+            <li class="flow-step"><span>입력</span><strong>계측기 수백 대 규모 현장</strong></li>
             <li class="flow-step"><span>수집</span><strong>1초 주기</strong></li>
             <li class="flow-step"><span>집계</span><strong>분 → 시간 → 일 → 월</strong></li>
             <li class="flow-step"><span>제공</span><strong>REST API</strong></li>

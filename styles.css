@@ -100,6 +100,8 @@ h1 {
 }
 h1 span { display: block; margin-top: 4px; }
 .intro { max-width: 28rem; color: var(--dark-muted); font-size: 1.04rem; }
+.hero-result { margin-top: 12px; color: var(--dark-muted); }
+.hero-result strong { color: var(--dark-text); }
 
 .pipeline {
   --route-accent: var(--signal);
@@ -227,7 +229,8 @@ h3 { font-size: 1.2rem; letter-spacing: -.025em; }
   .shell { width: 100%; }
   .site-header, .hero { color: var(--ink); background: white; }
   .header-inner { padding-block: 0 8px; border-color: var(--line); }
-  .identity span, .intro { color: var(--muted); }
+  .identity span, .intro, .hero-result { color: var(--muted); }
+  .hero-result strong { color: var(--ink); }
   .hero-inner { grid-template-columns: 1.12fr 1fr; gap: 20px; padding-block: 20px; }
   h1 { margin-bottom: 8px; font-size: 26pt; }
   .pipeline { --route-accent: var(--accent); padding: 12px; background: white; border-color: var(--line); }
