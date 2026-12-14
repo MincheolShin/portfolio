@@ -29,14 +29,14 @@
       <div class="shell hero-inner">
         <div class="hero-copy">
           <h1 id="headline">계측 데이터를 <span>운영 화면으로</span></h1>
-          <p class="intro">에너지 관리 시스템에서 사용량을 집계하는 스케줄러와 조회 API를 개발하고, 운영자가 쓰는 대시보드와 보고서를 구현했습니다.</p>
+          <p class="intro">Java와 Spring으로 에너지 관리 시스템의 집계 스케줄러와 사용량 조회 API를 개발했습니다. MSSQL 인덱스를 추가하고 쿼리 구조를 바꿔 <strong>3~5분 걸리던 계측 데이터 조회를 1분 이내로 단축했습니다.</strong></p>
         </div>
         <figure class="pipeline">
           <figcaption>에너지 관리 시스템의 데이터 흐름</figcaption>
           <ol class="flow-grid" role="list">
-            <li class="flow-step"><span>입력</span><strong>계측기·센서</strong></li>
-            <li class="flow-step"><span>수집</span><strong>스케줄러</strong></li>
-            <li class="flow-step"><span>집계</span><strong>분·시간·일·월 단위</strong></li>
+            <li class="flow-step"><span>입력</span><strong>현장당 수백 대</strong></li>
+            <li class="flow-step"><span>수집</span><strong>1초 주기</strong></li>
+            <li class="flow-step"><span>집계</span><strong>분 → 시간 → 일 → 월</strong></li>
             <li class="flow-step"><span>제공</span><strong>REST API</strong></li>
           </ol>
           <p class="flow-output">사용량 대시보드와 운영 보고서</p>
@@ -50,8 +50,9 @@
         <article class="case" aria-labelledby="telemetry">
           <div>
             <h3 id="telemetry">계측 데이터 수집과 단계별 집계</h3>
-            <p><strong>수집</strong><br>계측기·센서와 외부 시스템에서 들어오는 시계열 데이터를 스케줄러로 수집했습니다.</p>
-            <p><strong>단계별 집계</strong><br>원본 데이터를 분 단위로 집계한 뒤, 각 단계의 집계값을 바탕으로 시간별·일별·월별 사용량을 차례로 계산했습니다.</p>
+            <p><strong>수집</strong><br>한 현장에서 수백 대의 계측기가 매초 보내는 데이터를 수집했습니다. 이 데이터를 바탕으로 분 단위부터 월 단위까지 사용량을 계산해야 했습니다.</p>
+            <p><strong>단계별 집계</strong><br>스케줄러가 원시 데이터를 분 단위로 집계한 뒤 분별 값으로 시간별 사용량을, 시간별 값으로 일별 사용량을 계산하도록 구현했습니다. 월별 사용량은 일별 값에서 계산했습니다. 각 단계의 결과는 별도 테이블에 저장했습니다.</p>
+            <p><strong>원시 데이터 보관</strong><br>보관 기간은 프로젝트마다 달랐습니다. 일부 현장에서는 7일이 지난 원시 데이터를 삭제하고 기간별 통계에는 집계 테이블을 사용했습니다.</p>
             <p><strong>자동 재집계와 계측기 오류 판정</strong><br>집계값이 바뀌거나 누락되면 스케줄러가 원본 데이터를 기준으로 다시 계산해 반영하도록 했습니다. 재집계 후에도 값이 없으면 해당 계측기의 오류로 판단했습니다.</p>
             <p><strong>기간별 조회 API</strong><br>기간별 사용량을 조회하는 SQL을 작성하고 MyBatis로 DB를 연동했습니다. 운영 화면에서 집계값을 조회할 수 있도록 REST API를 구현했습니다.</p>
           </div>
@@ -73,6 +74,10 @@
     <section class="shell history" id="sql" aria-labelledby="sql-heading">
       <h2 id="sql-heading">DB 설계와 SQL 튜닝</h2>
       <div class="history-row">
+        <h3>계측 데이터 조회 시간<br>3~5분 → 1분 이내</h3>
+        <p>조회량이 많을 때는 결과를 받기까지 3~5분이 걸렸습니다. MSSQL에 인덱스를 추가하고 조회 쿼리의 구조를 변경해 해당 조회 시간을 1분 이내로 줄였습니다.</p>
+      </div>
+      <div class="history-row">
         <div>
           <h3>테이블 설계와 저장 프로시저</h3>
           <p class="date">Microsoft SQL Server (MSSQL)</p>
@@ -80,8 +85,8 @@
         <p>테이블과 인덱스를 설계하고 저장 프로시저를 작성했습니다. 기존 프로시저 내부의 쿼리도 튜닝했습니다.</p>
       </div>
       <div class="history-row">
-        <h3>실행계획 분석과 인덱스 조정</h3>
-        <p>조회가 느린 쿼리는 실행계획을 확인해 시간이 많이 걸리는 구간을 찾았습니다. 쿼리에 따라 인덱스를 추가하거나 변경하고, 인덱스를 활용할 수 있도록 WHERE 조건을 수정했습니다.</p>
+        <h3>인덱스와 조회 조건</h3>
+        <p>조회에 사용하는 열에 인덱스를 추가하고, 쿼리가 인덱스를 활용할 수 있도록 WHERE 조건을 수정했습니다.</p>
       </div>
       <div class="history-row">
         <h3>조인과 서브쿼리 정리</h3>
@@ -112,7 +117,7 @@
     </section>
 
     <section class="shell history" id="history" aria-labelledby="history-heading">
-      <h2 id="history-heading">경력</h2>
+      <h2 id="history-heading">경력 · 프로젝트 약 10건 참여</h2>
       <div class="history-row">
         <div>
           <h3>홍익대학교 세종캠퍼스 산학협력단</h3>
